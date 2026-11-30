@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Able Plumbing Inc. — Growth System Demo by WrenchAndWeb</title>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --navy:#0b2545; --navy-2:#13315c; --blue:#1d6fd8; --blue-50:#e8f1fd; --sky:#8ecae6;
@@ -281,6 +282,120 @@ td .sub{color:var(--ink-2);font-size:13px}
   section.s{padding:44px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ==========================================================================
+   PREMIUM LAYER — "Flow Line" design language
+   Pipe-run lines, orange junction nodes, mono spec labels, numbered sections.
+   ========================================================================== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ink-0:#050b18}
+body{background:#f4f6fa}
+.demobar{background:rgba(5,11,24,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.tab{transition:background .25s var(--ease),color .25s var(--ease)}
+.btn{transition:transform .2s var(--ease),box-shadow .25s var(--ease),background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-glow{box-shadow:0 10px 30px -8px rgba(242,140,40,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-glow:hover{box-shadow:0 16px 40px -10px rgba(242,140,40,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary{background:linear-gradient(180deg,#2a7ce6,#1a62c4);box-shadow:0 8px 22px -10px rgba(29,111,216,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* Site header */
+.site-head{background:rgba(255,255,255,.9);backdrop-filter:blur(10px)}
+.logo-mark{background:linear-gradient(145deg,#13315c,#060f22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(11,37,69,.6);position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--orange);border:2px solid #fff}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 600px at 75% 10%,#173d72 0%,transparent 60%),linear-gradient(160deg,#071330 0%,#0b2545 55%,#0a1c38 100%);isolation:isolate}
+.hero::after{display:none}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-grid{position:absolute;inset:-1px;background-image:linear-gradient(rgba(142,202,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(142,202,230,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%)}
+.hero-pipes{position:absolute;inset:0;width:100%;height:100%}
+.hero-pipes .flow{stroke-dasharray:90 1400;animation:flow 6s linear infinite}
+.hero-pipes .f2{animation-duration:4.5s;animation-delay:-2s}
+@keyframes flow{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+.hero-glow{position:absolute;width:640px;height:640px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,40,.18),transparent 60%);filter:blur(10px)}
+.hero .wrap{grid-template-columns:1.2fr .8fr;padding-top:88px;padding-bottom:120px;gap:56px}
+.eyebrow{backdrop-filter:blur(6px);letter-spacing:.02em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}80%,100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(46px,8vw,112px);line-height:.92;letter-spacing:-.045em;font-weight:850;margin:22px 0 22px}
+.hero h1 .ln{display:block}
+.hero h1 em{background:linear-gradient(90deg,#8ecae6 0%,#ffffff 45%,#f2a65a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.08em}
+.hero p.lead{font-size:19px;max-width:520px;color:#c3d3e8}
+.trust span{padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.04)}
+.hero-card{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.6);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.05);position:relative}
+.hero-card::before{content:"";position:absolute;left:-40px;top:50%;width:40px;height:2px;background:linear-gradient(90deg,transparent,var(--orange))}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hc-k{color:var(--orange-d);font-weight:700}
+.hc-step{color:var(--ink-2)}
+.quick button{transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .2s}
+.quick button:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(29,111,216,.6)}
+.hero-marquee{position:absolute;left:0;right:0;bottom:0;z-index:1;border-top:1px solid rgba(255,255,255,.08);background:rgba(5,11,24,.35);overflow:hidden;white-space:nowrap;padding:14px 0}
+.mq{display:inline-flex;gap:0;animation:mq 40s linear infinite}
+.mq span{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(198,214,234,.6);padding:0 28px;position:relative}
+.mq span::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;border-radius:50%;border:2px solid var(--orange);transform:translateY(-50%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Section language */
+.s-head .k{display:flex;align-items:center;gap:10px;font-family:var(--mono);letter-spacing:.14em}
+.s-head .k .idx{display:inline-grid;place-items:center;height:24px;padding:0 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;letter-spacing:.05em}
+.s-head .k::after{content:"";flex:0 0 60px;height:2px;background:linear-gradient(90deg,var(--orange),transparent)}
+.s-head h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.035em;line-height:1.02}
+.svc{position:relative;overflow:hidden;padding:26px;border-radius:18px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.svc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .5s var(--ease)}
+.svc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(11,37,69,.35);border-color:#cfdcf0}
+.svc:hover::before{width:100%}
+.svc-n{position:absolute;right:20px;top:18px;font-family:var(--mono);font-size:12px;color:#94a3b8;letter-spacing:.1em}
+.svc .ic{transition:transform .35s var(--ease),background .35s}
+.svc:hover .ic{transform:rotate(-6deg) scale(1.08);background:#dbe9fc}
+.svc button{display:inline-flex;gap:6px;align-items:center;transition:transform .25s var(--ease)}
+.svc:hover button{transform:translateX(4px)}
+.why{background:linear-gradient(180deg,#fff,#f8fafd)}
+.why-grid>div{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff;transition:transform .3s var(--ease),box-shadow .3s}
+.why-grid>div:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(11,37,69,.35)}
+.form{border-radius:22px;box-shadow:0 30px 60px -30px rgba(11,37,69,.35);position:relative}
+.form::before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:linear-gradient(135deg,rgba(29,111,216,.5),transparent 40%,rgba(242,140,40,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.req-side .callbox{background:linear-gradient(150deg,#0b2545,#071330);border:1px solid rgba(255,255,255,.08)}
+.success .tick{animation:pop .5s var(--ease)}
+
+/* Scroll reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Dashboard → SaaS polish */
+.dash-top h1{font-size:30px;letter-spacing:-.03em}
+.kpi{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px;transition:transform .3s var(--ease),box-shadow .3s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(11,37,69,.35)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--blue))}
+.kpi small{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.kpi b{font-size:32px;font-variant-numeric:tabular-nums}
+.kpi .spark{position:absolute;right:14px;top:16px;width:84px;height:30px;opacity:.9}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.pipeline .bar{height:6px;width:0!important;transition:width 1s var(--ease)}
+.pipeline.go .bar{width:var(--w)!important}
+.st{transition:background .3s,color .3s,transform .3s var(--ease)}
+.st.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+.stages button{transition:background .25s,color .25s,border-color .25s,transform .2s}
+.stages button:hover{transform:translateY(-1px);border-color:var(--navy)}
+tr.lead-row td:first-child{position:relative}
+tr.lead-row:hover td:first-child::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--orange)}
+.drawer{border-radius:20px 0 0 20px}
+.side-list li{transition:background .2s}
+.side-list li:hover{background:#f8fafc}
+
+/* Automation flow visualisation */
+.auto-hero{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 90% 0%,rgba(242,140,40,.22),transparent 60%),linear-gradient(135deg,#071330,#13315c)}
+.flow{position:relative}
+.flow::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;background:repeating-linear-gradient(90deg,#cbd5e1 0 8px,transparent 8px 14px);z-index:0}
+.flow::after{content:"";position:absolute;left:4%;top:28px;height:3px;width:var(--fp,0%);max-width:92%;background:linear-gradient(90deg,var(--green),var(--orange));z-index:0;transition:width .8s var(--ease);box-shadow:0 0 12px rgba(242,140,40,.6)}
+.step{z-index:1;transition:opacity .4s,border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.step.run{transform:translateY(-4px)}
+.step.done .num{animation:pop .4s var(--ease)}
+.panel{border-radius:18px}
+
+@media (max-width:1000px){.hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:110px}.hero-card::before{display:none}.flow::before,.flow::after{display:none}}
+@media (max-width:700px){.hero h1{font-size:clamp(46px,15vw,72px)}.hero .wrap{padding-top:36px;padding-bottom:96px}.trust{gap:8px}.kpi b{font-size:26px}.kpi .spark{display:none}.drawer{border-radius:0}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.mq{animation:none}.hero-pipes .flow{stroke-dasharray:none}}
 </style>
 </head>
 <body>
@@ -322,22 +437,43 @@ td .sub{color:var(--ink-2);font-size:13px}
   </header>
 
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <svg class="hero-pipes" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#8ecae6" stop-opacity="0"/><stop offset=".5" stop-color="#8ecae6" stop-opacity=".55"/><stop offset="1" stop-color="#f28c28" stop-opacity=".7"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="rgba(142,202,230,.16)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-20 600 H520 Q560 600 560 560 V420 Q560 380 600 380 H980 Q1020 380 1020 340 V120 Q1020 80 1060 80 H1480"/>
+          <path d="M760 820 V560 Q760 520 800 520 H1480"/>
+        </g>
+        <g fill="none" stroke="url(#pg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path class="flow" d="M-20 600 H520 Q560 600 560 560 V420 Q560 380 600 380 H980 Q1020 380 1020 340 V120 Q1020 80 1060 80 H1480"/>
+          <path class="flow f2" d="M760 820 V560 Q760 520 800 520 H1480"/>
+        </g>
+        <g fill="#0b2545" stroke="#f28c28" stroke-width="3">
+          <circle cx="760" cy="680" r="9"/><circle cx="1020" cy="200" r="9"/>
+        </g>
+      </svg>
+      <div class="hero-glow"></div>
+    </div>
     <div class="wrap">
-      <div>
-        <span class="eyebrow">📍 Seabrook, TX &amp; nearby communities</span>
-        <h1>Plumbing problems fixed <em>right</em>, by your local Seabrook plumber.</h1>
-        <p class="lead">Leaks, clogs, water heaters and more. Call now, or send a request in under a minute and we'll get back to you.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-call" href="tel:+12815322253"><svg class="i"><use href="#i-phone"/></svg>Call 281-532-2253</a>
-          <a class="btn btn-ghost" href="#request">Request service online</a>
+      <div class="hero-copy">
+        <span class="eyebrow rv"><span class="live-dot" aria-hidden="true"></span>Seabrook, TX &amp; nearby communities</span>
+        <h1 class="rv" style="--d:1"><span class="ln">Plumbing,</span> <span class="ln">fixed <em>right.</em></span></h1>
+        <p class="lead rv" style="--d:2">Leaks, clogs, water heaters and more, from your local Seabrook plumber. Call now, or send a request in under a minute and we'll get back to you.</p>
+        <div class="hero-ctas rv" style="--d:3">
+          <a class="btn btn-call btn-glow" href="tel:+12815322253"><svg class="i"><use href="#i-phone"/></svg>Call 281-532-2253</a>
+          <a class="btn btn-ghost" href="#request">Request service online <span aria-hidden="true">→</span></a>
         </div>
-        <div class="trust">
+        <div class="trust rv" style="--d:4">
           <span>✔ Local Seabrook business</span>
           <span>✔ Clear, upfront communication</span>
           <span>✔ Fast online requests</span>
         </div>
       </div>
-      <div class="hero-card">
+      <div class="hero-card rv" style="--d:2">
+        <div class="hc-top"><span class="hc-k">Start here</span><span class="hc-step">Step 1 of 2</span></div>
         <h2>What do you need help with?</h2>
         <p>Pick one to start your request.</p>
         <div class="quick">
@@ -350,32 +486,33 @@ td .sub{color:var(--ink-2);font-size:13px}
         </div>
       </div>
     </div>
+    <div class="hero-marquee" aria-hidden="true"><div class="mq"><span>Leak repair</span><span>Drain cleaning</span><span>Water heaters</span><span>Toilets &amp; fixtures</span><span>Sewer lines</span><span>Commercial plumbing</span><span>Leak repair</span><span>Drain cleaning</span><span>Water heaters</span><span>Toilets &amp; fixtures</span><span>Sewer lines</span><span>Commercial plumbing</span></div></div>
   </section>
 
   <section class="s" id="services">
     <div class="wrap">
-      <div class="s-head">
-        <div class="k">Services</div>
+      <div class="s-head rv">
+        <div class="k"><span class="idx">01</span>Services</div>
         <h2>Residential &amp; commercial plumbing</h2>
         <p>Straightforward help for the plumbing problems Seabrook homes and businesses deal with most.</p>
         <span class="note-confirm">Demo note: sample service list, to be matched to Able Plumbing's actual services</span>
       </div>
       <div class="svc-grid">
-        <div class="svc"><div class="ic">💧</div><h3>Leak detection &amp; repair</h3><p>Dripping pipes, slab leaks and hidden water damage found and fixed.</p><button type="button" data-svc="Leak repair">Request this →</button></div>
-        <div class="svc"><div class="ic">🚿</div><h3>Drain cleaning</h3><p>Slow sinks, tubs and main-line clogs cleared properly.</p><button type="button" data-svc="Drain cleaning">Request this →</button></div>
-        <div class="svc"><div class="ic">🔥</div><h3>Water heaters</h3><p>Repair and replacement for tank and tankless water heaters.</p><button type="button" data-svc="Water heater">Request this →</button></div>
-        <div class="svc"><div class="ic">🚽</div><h3>Toilets &amp; fixtures</h3><p>Running toilets, faucets, garbage disposals and new fixture installs.</p><button type="button" data-svc="Toilet / fixture repair">Request this →</button></div>
-        <div class="svc"><div class="ic">🕳️</div><h3>Sewer lines</h3><p>Backups, root intrusion and sewer line repair.</p><button type="button" data-svc="Sewer line">Request this →</button></div>
-        <div class="svc"><div class="ic">🏢</div><h3>Commercial plumbing</h3><p>Service for local shops, restaurants and offices.</p><button type="button" data-svc="Commercial plumbing">Request this →</button></div>
+        <div class="svc rv" style="--d:0"><span class="svc-n">01</span><div class="ic">💧</div><h3>Leak detection &amp; repair</h3><p>Dripping pipes, slab leaks and hidden water damage found and fixed.</p><button type="button" data-svc="Leak repair">Request this →</button></div>
+        <div class="svc rv" style="--d:1"><span class="svc-n">02</span><div class="ic">🚿</div><h3>Drain cleaning</h3><p>Slow sinks, tubs and main-line clogs cleared properly.</p><button type="button" data-svc="Drain cleaning">Request this →</button></div>
+        <div class="svc rv" style="--d:2"><span class="svc-n">03</span><div class="ic">🔥</div><h3>Water heaters</h3><p>Repair and replacement for tank and tankless water heaters.</p><button type="button" data-svc="Water heater">Request this →</button></div>
+        <div class="svc rv" style="--d:0"><span class="svc-n">04</span><div class="ic">🚽</div><h3>Toilets &amp; fixtures</h3><p>Running toilets, faucets, garbage disposals and new fixture installs.</p><button type="button" data-svc="Toilet / fixture repair">Request this →</button></div>
+        <div class="svc rv" style="--d:1"><span class="svc-n">05</span><div class="ic">🕳️</div><h3>Sewer lines</h3><p>Backups, root intrusion and sewer line repair.</p><button type="button" data-svc="Sewer line">Request this →</button></div>
+        <div class="svc rv" style="--d:2"><span class="svc-n">06</span><div class="ic">🏢</div><h3>Commercial plumbing</h3><p>Service for local shops, restaurants and offices.</p><button type="button" data-svc="Commercial plumbing">Request this →</button></div>
       </div>
     </div>
   </section>
 
   <section class="s why" id="why">
     <div class="wrap">
-      <div class="s-head"><div class="k">Why Able Plumbing</div><h2>Easy to reach. Easy to work with.</h2></div>
+      <div class="s-head rv"><div class="k"><span class="idx">02</span>Why Able Plumbing</div><h2>Easy to reach. Easy to work with.</h2></div>
       <div class="why-grid">
-        <div><span class="em">📞</span><b>A real local number</b><p>Call and talk to the Seabrook team directly.</p></div>
+        <div class="rv"><span class="em">📞</span><b>A real local number</b><p>Call and talk to the Seabrook team directly.</p></div>
         <div><span class="em">⚡</span><b>Instant confirmation</b><p>Online requests get an immediate text and email so you know we have it.</p></div>
         <div><span class="em">🧾</span><b>Clear estimates</b><p>Know what the job involves before work starts.</p></div>
         <div><span class="em">🔁</span><b>We follow up</b><p>No request falls through the cracks.</p></div>
@@ -385,8 +522,8 @@ td .sub{color:var(--ink-2);font-size:13px}
 
   <section class="s" id="request">
     <div class="wrap req">
-      <div class="req-side">
-        <div class="s-head" style="margin:0"><div class="k">Request service</div></div>
+      <div class="req-side rv">
+        <div class="s-head" style="margin:0"><div class="k"><span class="idx">03</span>Request service</div></div>
         <h2>Tell us what's going on.</h2>
         <p>Send the details and the Able Plumbing team will contact you to confirm a time. You'll get a confirmation right away.</p>
         <div class="callbox">
@@ -395,7 +532,7 @@ td .sub{color:var(--ink-2);font-size:13px}
         </div>
       </div>
 
-      <div class="form">
+      <div class="form rv" style="--d:1">
         <form id="reqForm" novalidate>
           <button type="button" class="prefill" id="prefill">✨ Demo: fill with a sample customer</button>
           <div class="fgrid">
@@ -587,6 +724,14 @@ function stCls(s){return "st st-"+s.split(" ")[0]}
 function nextFu(l){var o=l.followups.filter(function(f){return !f.done}).sort(function(a,b){return a.at-b.at});return o[0]}
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},3200)}
 
+/* ---------- Motion helpers ---------- */
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(){$$("[data-count]").forEach(function(el){var to=+el.dataset.count,f=el.dataset.fmt,fmt=function(v){return f==="$"?money(Math.round(v)):Math.round(v)};
+  if(RM||!to){el.textContent=fmt(to);return}var t0=performance.now(),D=1100;(function tick(t){var k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(tick)})(t0)})}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
+function reveal(){$$(".why-grid>div").forEach(function(d,i){d.classList.add("rv");d.style.setProperty("--d",i)});requestAnimationFrame(function(){$$(".hero .rv").forEach(function(el){el.classList.add("in")})});$$(".rv:not(.in)").forEach(function(el){if(el.closest(".hero"))return;if(io&&!RM)io.observe(el);else el.classList.add("in")})}
+function bump(){var p=$("#dSub .st");if(p){p.classList.add("bump")}}
+
 /* ---------- Views ---------- */
 function show(v,scroll){
   $$(".view").forEach(function(e){e.classList.toggle("on",e.id==="view-"+v)});
@@ -656,13 +801,13 @@ function renderDash(){
   var open=L.filter(function(l){return l.status==="Estimate Sent"}).reduce(function(a,l){return a+(+l.value||0)},0);
   var won=L.filter(function(l){return l.status==="Won"}), wonV=won.reduce(function(a,l){return a+(+l.value||0)},0);
   var due=0;L.forEach(function(l){l.followups.forEach(function(f){if(!f.done&&f.at-n<DAY)due++})});
-  $("#kpis").innerHTML=
-    '<div class="kpi"><small>Leads this week</small><b>'+wk+'</b><span>from website requests</span></div>'+
-    '<div class="kpi"><small>Open estimates</small><b>'+money(open)+'</b><span>waiting on customer</span></div>'+
-    '<div class="kpi"><small>Won work</small><b>'+money(wonV)+'</b><span>'+won.length+' jobs won</span></div>'+
-    '<div class="kpi"><small>Follow-ups due</small><b>'+due+'</b><span>next 24 hours</span></div>';
+  function spark(seed,c){var pts=[],v=10;for(var i=0;i<9;i++){v=Math.max(3,Math.min(27,v+((seed*(i+3))%7)-3));pts.push((i*10.5).toFixed(1)+","+(30-v))}return '<svg class="spark" viewBox="0 0 84 30" aria-hidden="true"><polyline fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(" ")+'"/></svg>'}
+  function K(lbl,val,fmt,sub,c,sd){return '<div class="kpi" style="--kc:'+c+'">'+spark(sd,c)+'<small>'+lbl+'</small><b data-count="'+val+'" data-fmt="'+fmt+'">'+(fmt==="$"?money(val):val)+'</b><span>'+sub+'</span></div>'}
+  $("#kpis").innerHTML=K("Leads this week",wk,"n","from website requests","var(--blue)",5)+K("Open estimates",open,"$","waiting on customer","var(--purple)",3)+K("Won work",wonV,"$",won.length+" jobs won","var(--green)",4)+K("Follow-ups due",due,"n","next 24 hours","var(--orange)",6);
+  countUp();
   var cols={"New":"var(--blue)","Contacted":"var(--amber)","Estimate Sent":"var(--purple)","Won":"var(--green)"};
-  $("#pipeline").innerHTML=STAGES.map(function(s){var c=L.filter(function(l){return l.status===s}).length;return '<div><small>'+s+'</small><b>'+c+'</b><div class="bar" style="background:'+cols[s]+';width:'+Math.max(8,c/L.length*100)+'%"></div></div>'}).join("");
+  $("#pipeline").innerHTML=STAGES.map(function(s){var c=L.filter(function(l){return l.status===s}).length;return '<div><small>'+s+'</small><b>'+c+'</b><div class="bar" style="background:'+cols[s]+';--w:'+Math.max(8,c/L.length*100)+'%"></div></div>'}).join("");
+  var pl=$("#pipeline");pl.classList.toggle("go",false);requestAnimationFrame(function(){requestAnimationFrame(function(){pl.classList.add("go")})});
   renderTable();renderSide();updateBadge();
 }
 function renderTable(){
@@ -717,7 +862,7 @@ $("#dBody").addEventListener("click",function(e){
     if(s!=="New"){l.followups.forEach(function(f){if(!f.done&&/Owner reminder/.test(f.text)){f.done=true}})}
     if(s==="Estimate Sent"){l.followups.push({at:Date.now()+2*DAY,text:"Automatic estimate reminder text to "+first(l.name),done:false});l.history.push({at:Date.now(),text:"Estimate reminder scheduled for 2 days (simulated)",auto:true})}
     if(s==="Won"){l.followups.forEach(function(f){if(!f.done)f.done=true});l.followups.push({at:Date.now()+DAY,text:"Review request text to "+first(l.name)+" (after job)",done:false});l.history.push({at:Date.now(),text:"Open follow-ups closed; review request scheduled (simulated)",auto:true})}
-    save();renderLead();toast("Status → "+s+(s==="Won"?" 🎉":""));return}
+    save();renderLead();bump();toast("Status → "+s+(s==="Won"?" 🎉":""));return}
   if((b=e.target.closest("[data-act]"))){var t=b.dataset.act==="text"?"Text sent to customer (simulated)":"Estimate sent to customer (simulated)";l.history.push({at:Date.now(),text:t});
     if(b.dataset.act==="est"&&l.status!=="Won"&&l.status!=="Estimate Sent"){l.status="Estimate Sent";l.followups.push({at:Date.now()+2*DAY,text:"Automatic estimate reminder text to "+first(l.name),done:false})}
     if(l.status==="New"&&b.dataset.act==="text"){l.status="Contacted";l.followups.forEach(function(f){if(!f.done&&/Owner reminder/.test(f.text))f.done=true})}
@@ -742,7 +887,7 @@ function renderAuto(animate){
   if(pendingRun&&l){pendingRun=false;animate=true}
   clearT();
   var steps=$$("#flow .step");
-  if(!l){steps.forEach(function(s){s.className="step";$("[data-t]",s).textContent=""});return}
+  if(!l){steps.forEach(function(s){s.className="step";$("[data-t]",s).textContent=""});$("#flow").style.setProperty("--fp","0%");return}
   var outs=[function(){},function(){},
     function(){$("#custOut").innerHTML='<div class="phone"><div class="phone-scr"><div class="phone-top">Text from Able Plumbing</div>'+
       '<div class="bubble">Hi '+esc(first(l.name))+', this is Able Plumbing Inc. in Seabrook. We got your request for <b>'+esc(l.service.toLowerCase())+'</b> (ref '+esc(l.id)+'). Our team will call you shortly to confirm a time. Urgent? Call 281-532-2253.<small>'+hhmm(l.created)+' · simulated</small></div></div></div>'+
@@ -754,13 +899,14 @@ function renderAuto(animate){
       '<p class="sub" style="font-size:13px;margin:10px 0 0">Reminders stop automatically when the lead is marked Contacted, Estimate Sent or Won.</p>'}];
   var labels=["0.0s","0.4s","1.2s","1.3s","1.5s"];
   steps.forEach(function(s,i){
-    if(!animate){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]();return}
+    if(!animate){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]();$("#flow").style.setProperty("--fp","92%");return}
+    if(i===0)$("#flow").style.setProperty("--fp","0%");
     s.className="step";$("[data-t]",s).textContent="";
     if(i===2){$("#custOut").innerHTML='<div class="empty">Sending…</div>';}
     if(i===3){$("#ownOut").innerHTML='<div class="empty">Waiting…</div>';}
     if(i===4){$("#fuOut").innerHTML='<div class="empty">Waiting…</div>';}
     timers.push(setTimeout(function(){s.className="step run"},i*900+200));
-    timers.push(setTimeout(function(){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]()},i*900+800));
+    timers.push(setTimeout(function(){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]();$("#flow").style.setProperty("--fp",(i/4*92)+"%")},i*900+800));
   });
 }
 $("#runDemo").addEventListener("click",function(){
@@ -774,7 +920,7 @@ $("#resetDemo").addEventListener("click",function(){if(!confirm("Reset the demo 
   updateBadge();show("site");toast("Demo reset")});
 
 /* ---------- Start ---------- */
-load();updateBadge();
+load();updateBadge();reveal();
 var h=(location.hash||"").slice(1);if(h==="dash"||h==="auto")show(h);
 })();
 </script>
