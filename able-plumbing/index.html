@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Able Plumbing Inc. — Growth System Demo by WrenchAndWeb</title>
+<style>
+:root{
+  --navy:#0b2545; --navy-2:#13315c; --blue:#1d6fd8; --blue-50:#e8f1fd; --sky:#8ecae6;
+  --orange:#f28c28; --orange-d:#c96a0e; --green:#1f9d55; --green-50:#e6f6ec; --amber:#b7791f; --amber-50:#fdf3e1;
+  --purple:#6b46c1; --purple-50:#f0ebfb; --red:#c53030;
+  --ink:#14213d; --ink-2:#4a5568; --line:#e2e8f0; --bg:#f5f7fb; --white:#fff;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.08);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ---------- Demo frame ---------- */
+.demobar{background:#111827;color:#e5e7eb;font-size:13px;position:sticky;top:0;z-index:50}
+.demobar-in{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.demobar strong{color:#fff}
+.pill-demo{background:var(--orange);color:#1a1a1a;font-weight:700;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}
+.tabs{display:flex;gap:4px;background:#1f2937;padding:4px;border-radius:10px}
+.tab{border:0;background:transparent;color:#cbd5e1;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tab[aria-selected="true"]{background:#fff;color:#111827}
+.tab .n{background:var(--orange);color:#111;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px;text-align:center}
+.demobar .reset{background:transparent;border:1px solid #4b5563;color:#e5e7eb;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:12px}
+.view{display:none}.view.on{display:block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:700;border:2px solid transparent;cursor:pointer;text-decoration:none;min-height:46px;line-height:1.1}
+.btn-call{background:var(--orange);color:#1a1205}
+.btn-call:hover{background:#ffa244}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#155bb5}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-sm{padding:7px 12px;min-height:36px;font-size:14px;border-radius:8px}
+svg.i{width:18px;height:18px;flex:none}
+
+/* ---------- Website ---------- */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:60px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.logo-mark{width:42px;height:42px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px;letter-spacing:-.04em}
+.logo-mark span{color:var(--orange)}
+.logo b{display:block;font-size:18px;letter-spacing:-.01em;line-height:1.1}
+.logo small{display:block;color:var(--ink-2);font-size:12px}
+.site-nav{display:flex;gap:22px;align-items:center}
+.site-nav a.l{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.site-nav a.l:hover{color:var(--blue)}
+.head-call{display:flex;flex-direction:column;align-items:flex-end}
+.head-call small{font-size:12px;color:var(--ink-2)}
+
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#1b4b8a 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(142,202,230,.25),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding-top:56px;padding-bottom:64px;position:relative;z-index:1;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.025em;margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p.lead{font-size:18px;color:#dbe7f6;max-width:560px;margin:0 0 26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{font-size:17px;padding:15px 22px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#c6d6ea;font-size:14px}
+.trust span{display:flex;gap:6px;align-items:center}
+.hero-card{background:#fff;color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-card h2{margin:0 0 4px;font-size:20px}
+.hero-card p{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;min-height:54px}
+.quick button:hover{border-color:var(--blue);background:var(--blue-50)}
+.quick .em{font-size:20px}
+
+section.s{padding:64px 0}
+.s-head{max-width:640px;margin-bottom:28px}
+.s-head .k{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.s-head h2{font-size:clamp(26px,3vw,36px);margin:6px 0 8px;letter-spacing:-.02em;line-height:1.15}
+.s-head p{color:var(--ink-2);margin:0}
+.note-confirm{display:inline-block;margin-top:10px;font-size:12px;background:var(--amber-50);color:#7a4d0b;border:1px solid #f1d39b;border-radius:6px;padding:3px 8px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.svc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.svc .ic{width:46px;height:46px;border-radius:12px;background:var(--blue-50);display:grid;place-items:center;font-size:22px}
+.svc h3{margin:6px 0 0;font-size:18px}
+.svc p{margin:0;color:var(--ink-2);font-size:15px;flex:1}
+.svc button{align-self:flex-start;background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:6px 0}
+
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-grid div{padding:6px}
+.why-grid b{display:block;font-size:17px;margin:8px 0 4px}
+.why-grid p{margin:0;color:var(--ink-2);font-size:15px}
+.why-grid .em{font-size:26px}
+
+.req{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.req-side h2{font-size:clamp(26px,3vw,36px);margin:6px 0 10px;letter-spacing:-.02em;line-height:1.15}
+.req-side p{color:var(--ink-2)}
+.req-side .callbox{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;margin-top:20px}
+.req-side .callbox p{color:#c6d6ea;margin:0 0 12px;font-size:15px}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:14px}
+.f label .opt{color:var(--ink-2);font-weight:400}
+.f input,.f select,.f textarea{border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:#fff;min-height:46px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(29,111,216,.18)}
+.f .err{color:var(--red);font-size:13px;display:none}
+.f.bad input,.f.bad select{border-color:var(--red)}
+.f.bad .err{display:block}
+.urg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.urg label{border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;cursor:pointer;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;min-height:46px}
+.urg input{accent-color:var(--blue);width:auto;min-height:0}
+.urg label:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+.form-foot{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.form-foot small{color:var(--ink-2);font-size:13px;max-width:330px}
+.prefill{background:none;border:1px dashed var(--orange);color:var(--orange-d);border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:14px}
+.success{display:none;text-align:center;padding:16px 6px}
+.success .tick{width:64px;height:64px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;margin:0 auto 12px;font-size:32px}
+.success h3{margin:0 0 6px;font-size:22px}
+.success p{color:var(--ink-2);margin:0 0 18px}
+.success .ref{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:2px 8px;border-radius:6px}
+.success .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.site-foot{background:var(--navy);color:#c6d6ea;padding:36px 0 90px;font-size:14px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot b{color:#fff}
+.site-foot a{color:#fff}
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 12px;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.mobile-bar .btn{flex:1}
+
+/* ---------- Dashboard ---------- */
+.dash{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+.dash-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dash-top h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.dash-top p{margin:2px 0 0;color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.kpi small{color:var(--ink-2);font-weight:600;font-size:13px}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:2px}
+.kpi span{font-size:13px;color:var(--ink-2)}
+.dash-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.card-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:17px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.pipeline div{padding:12px 16px;border-right:1px solid var(--line)}
+.pipeline div:last-child{border-right:0}
+.pipeline small{color:var(--ink-2);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.pipeline b{display:block;font-size:20px}
+.pipeline .bar{height:4px;border-radius:4px;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);padding:10px 16px;background:#fafbfd;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+tr.lead-row{cursor:pointer}
+tr.lead-row:hover{background:#f8fafc}
+tr.lead-row.fresh{animation:flash 2.4s ease}
+@keyframes flash{0%,30%{background:#fff4d6}100%{background:transparent}}
+td .nm{font-weight:700}
+td .sub{color:var(--ink-2);font-size:13px}
+.st{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st-New{background:var(--blue-50);color:var(--blue)}
+.st-Contacted{background:var(--amber-50);color:var(--amber)}
+.st-Estimate{background:var(--purple-50);color:var(--purple)}
+.st-Won{background:var(--green-50);color:var(--green)}
+.tag-urg{display:inline-block;font-size:11px;font-weight:700;color:var(--red);background:#fdeaea;border-radius:5px;padding:1px 6px;margin-left:6px}
+.side-list{list-style:none;margin:0;padding:6px 0}
+.side-list li{padding:10px 18px;display:flex;gap:10px;align-items:flex-start;font-size:14px;border-bottom:1px solid #f1f5f9}
+.side-list li:last-child{border-bottom:0}
+.side-list .when{color:var(--ink-2);font-size:12px}
+.side-list .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.fu-done{text-decoration:line-through;color:var(--ink-2)}
+.chk{width:20px;height:20px;accent-color:var(--green);margin-top:1px;flex:none}
+.sim{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a4d0b;background:var(--amber-50);border:1px solid #f1d39b;border-radius:5px;padding:1px 6px;vertical-align:middle}
+
+.drawer-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:61;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.drawer-h{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.drawer-h h2{margin:0;font-size:20px}
+.drawer-b{padding:18px 20px;overflow:auto;flex:1}
+.x{border:0;background:var(--bg);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px;margin:0 0 16px}
+.dl dt{color:var(--ink-2)}
+.dl dd{margin:0;font-weight:600}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 18px}
+.stages button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin:18px 0 8px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{padding:0 0 12px 16px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl li.auto::before{border-color:var(--orange)}
+.tl .when{display:block;color:var(--ink-2);font-size:12px}
+.note-in{display:flex;gap:8px;margin-top:8px}
+.note-in input{flex:1;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 10px}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* ---------- Automation ---------- */
+.auto{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+.auto-hero{background:linear-gradient(135deg,#111827,#1f2a44);color:#fff;border-radius:18px;padding:26px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.auto-hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.auto-hero p{margin:0;color:#cbd5e1;max-width:640px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px;position:relative;opacity:.45;transition:.3s}
+.step.done{opacity:1;border-color:var(--green)}
+.step.run{opacity:1;border-color:var(--orange);box-shadow:0 0 0 4px rgba(242,140,40,.15)}
+.step .num{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.step.done .num{background:var(--green);color:#fff}
+.step.run .num{background:var(--orange);color:#111}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--ink-2)}
+.step .t{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-2);margin-top:6px}
+.auto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel h2{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel>p{margin:0 0 14px;color:var(--ink-2);font-size:14px}
+.phone{background:#0f172a;border-radius:28px;padding:12px;max-width:300px;margin:0 auto}
+.phone-scr{background:#f1f5f9;border-radius:18px;min-height:300px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.phone-top{text-align:center;font-size:12px;color:var(--ink-2);font-weight:600;padding-bottom:6px;border-bottom:1px solid #e2e8f0}
+.bubble{background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,.06);animation:pop .35s ease}
+.bubble.blue{background:#2563eb;color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.bubble small{display:block;opacity:.7;font-size:11px;margin-top:4px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.email{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px;margin-top:12px}
+.email-h{background:#fafbfd;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.email-h div{color:var(--ink-2)}
+.email-b{padding:12px}
+.empty{color:var(--ink-2);font-size:14px;text-align:center;padding:30px 10px;border:1.5px dashed var(--line);border-radius:12px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.sched li:last-child{border-bottom:0}
+.sched .when{flex:none;width:76px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--blue);font-weight:700;padding-top:2px}
+.sched .sub{color:var(--ink-2);font-size:13px}
+.banner{background:var(--amber-50);border:1px solid #f1d39b;color:#5c3b08;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:24px;visibility:hidden;transform:translateX(-50%) translateY(200%);background:#111827;color:#fff;padding:12px 16px;border-radius:12px;z-index:80;font-size:14px;transition:.3s;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
+@media (max-width:700px){.toast{bottom:84px}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .hero .wrap,.req{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .auto-grid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .site-nav a.l{display:none}
+}
+@media (max-width:700px){
+  .demobar-in{padding:6px 10px}
+  .demobar .msg{font-size:12px}
+  .tabs{width:100%}
+  .tab{flex:1;justify-content:center;padding:8px 4px;font-size:12px;min-width:0}
+  .demobar .reset{display:none}
+  section[id]{scroll-margin-top:90px}
+  .head-call{display:none}
+  .hero .wrap{padding-top:32px;padding-bottom:40px}
+  .svc-grid,.why-grid,.fgrid,.auto-grid{grid-template-columns:1fr}
+  .urg{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .pipeline{grid-template-columns:1fr 1fr}
+  .pipeline div:nth-child(2){border-right:0}
+  .pipeline div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow{grid-template-columns:1fr 1fr}
+  .mobile-bar{display:flex}
+  .hide-m{display:none}
+  td,th{padding:10px 12px}
+  section.s{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+
+<!-- ================= DEMO FRAME ================= -->
+<div class="demobar" role="region" aria-label="Demonstration controls">
+  <div class="demobar-in">
+    <div class="msg"><span class="pill-demo">Demo</span><strong>Growth System concept for Able Plumbing Inc.</strong> · prepared by WrenchAndWeb · sample data, simulated messages, not the live website</div>
+    <div class="tabs" role="tablist" aria-label="Demo views">
+      <button class="tab" role="tab" data-view="site" aria-selected="true">1 · <span class="hide-m">Customer </span>Website</button>
+      <button class="tab" role="tab" data-view="dash" aria-selected="false">2 · <span class="hide-m">Owner </span>Dashboard <span class="n" id="newCount">0</span></button>
+      <button class="tab" role="tab" data-view="auto" aria-selected="false">3 · Automation</button>
+    </div>
+    <button class="reset" id="resetDemo" type="button">Reset demo</button>
+  </div>
+</div>
+
+<!-- ================= 1. CUSTOMER WEBSITE ================= -->
+<main id="view-site" class="view on" aria-label="Customer website">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Able Plumbing Inc. home">
+        <div class="logo-mark" aria-hidden="true">A<span>P</span></div>
+        <div><b>Able Plumbing Inc.</b><small>Seabrook, Texas</small></div>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a class="l" href="#services">Services</a>
+        <a class="l" href="#why">Why Able</a>
+        <a class="l" href="#request">Request service</a>
+        <div class="head-call">
+          <a class="btn btn-call btn-sm" href="tel:+12815322253"><svg class="i"><use href="#i-phone"/></svg>281-532-2253</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">📍 Seabrook, TX &amp; nearby communities</span>
+        <h1>Plumbing problems fixed <em>right</em>, by your local Seabrook plumber.</h1>
+        <p class="lead">Leaks, clogs, water heaters and more. Call now, or send a request in under a minute and we'll get back to you.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-call" href="tel:+12815322253"><svg class="i"><use href="#i-phone"/></svg>Call 281-532-2253</a>
+          <a class="btn btn-ghost" href="#request">Request service online</a>
+        </div>
+        <div class="trust">
+          <span>✔ Local Seabrook business</span>
+          <span>✔ Clear, upfront communication</span>
+          <span>✔ Fast online requests</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>What do you need help with?</h2>
+        <p>Pick one to start your request.</p>
+        <div class="quick">
+          <button type="button" data-svc="Leak repair"><span class="em">💧</span>Leak or burst pipe</button>
+          <button type="button" data-svc="Drain cleaning"><span class="em">🚿</span>Clogged drain</button>
+          <button type="button" data-svc="Water heater"><span class="em">🔥</span>Water heater</button>
+          <button type="button" data-svc="Toilet / fixture repair"><span class="em">🚽</span>Toilet or fixture</button>
+          <button type="button" data-svc="Sewer line"><span class="em">🕳️</span>Sewer backup</button>
+          <button type="button" data-svc="Other / not sure"><span class="em">❓</span>Not sure</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="services">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="k">Services</div>
+        <h2>Residential &amp; commercial plumbing</h2>
+        <p>Straightforward help for the plumbing problems Seabrook homes and businesses deal with most.</p>
+        <span class="note-confirm">Demo note: sample service list, to be matched to Able Plumbing's actual services</span>
+      </div>
+      <div class="svc-grid">
+        <div class="svc"><div class="ic">💧</div><h3>Leak detection &amp; repair</h3><p>Dripping pipes, slab leaks and hidden water damage found and fixed.</p><button type="button" data-svc="Leak repair">Request this →</button></div>
+        <div class="svc"><div class="ic">🚿</div><h3>Drain cleaning</h3><p>Slow sinks, tubs and main-line clogs cleared properly.</p><button type="button" data-svc="Drain cleaning">Request this →</button></div>
+        <div class="svc"><div class="ic">🔥</div><h3>Water heaters</h3><p>Repair and replacement for tank and tankless water heaters.</p><button type="button" data-svc="Water heater">Request this →</button></div>
+        <div class="svc"><div class="ic">🚽</div><h3>Toilets &amp; fixtures</h3><p>Running toilets, faucets, garbage disposals and new fixture installs.</p><button type="button" data-svc="Toilet / fixture repair">Request this →</button></div>
+        <div class="svc"><div class="ic">🕳️</div><h3>Sewer lines</h3><p>Backups, root intrusion and sewer line repair.</p><button type="button" data-svc="Sewer line">Request this →</button></div>
+        <div class="svc"><div class="ic">🏢</div><h3>Commercial plumbing</h3><p>Service for local shops, restaurants and offices.</p><button type="button" data-svc="Commercial plumbing">Request this →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s why" id="why">
+    <div class="wrap">
+      <div class="s-head"><div class="k">Why Able Plumbing</div><h2>Easy to reach. Easy to work with.</h2></div>
+      <div class="why-grid">
+        <div><span class="em">📞</span><b>A real local number</b><p>Call and talk to the Seabrook team directly.</p></div>
+        <div><span class="em">⚡</span><b>Instant confirmation</b><p>Online requests get an immediate text and email so you know we have it.</p></div>
+        <div><span class="em">🧾</span><b>Clear estimates</b><p>Know what the job involves before work starts.</p></div>
+        <div><span class="em">🔁</span><b>We follow up</b><p>No request falls through the cracks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="request">
+    <div class="wrap req">
+      <div class="req-side">
+        <div class="s-head" style="margin:0"><div class="k">Request service</div></div>
+        <h2>Tell us what's going on.</h2>
+        <p>Send the details and the Able Plumbing team will contact you to confirm a time. You'll get a confirmation right away.</p>
+        <div class="callbox">
+          <p>Water actively leaking or sewage backing up? Calling is fastest.</p>
+          <a class="btn btn-call" href="tel:+12815322253" style="width:100%"><svg class="i"><use href="#i-phone"/></svg>Call 281-532-2253</a>
+        </div>
+      </div>
+
+      <div class="form">
+        <form id="reqForm" novalidate>
+          <button type="button" class="prefill" id="prefill">✨ Demo: fill with a sample customer</button>
+          <div class="fgrid">
+            <div class="f"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+            <div class="f"><label for="fPhone">Mobile phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please enter a phone number we can text.</span></div>
+            <div class="f"><label for="fEmail">Email <span class="opt">(optional)</span></label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="err">That email doesn't look right.</span></div>
+            <div class="f"><label for="fZip">ZIP code</label><input id="fZip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required><span class="err">Please enter a 5-digit ZIP.</span></div>
+            <div class="f full"><label for="fSvc">Service needed</label>
+              <select id="fSvc" name="service" required>
+                <option value="">Choose a service…</option>
+                <option>Leak repair</option><option>Drain cleaning</option><option>Water heater</option>
+                <option>Toilet / fixture repair</option><option>Sewer line</option><option>Commercial plumbing</option><option>Other / not sure</option>
+              </select><span class="err">Please choose a service.</span></div>
+            <div class="f full"><span style="font-weight:600;font-size:14px">How urgent is it?</span>
+              <div class="urg" role="radiogroup" aria-label="Urgency">
+                <label><input type="radio" name="urgency" value="Urgent — today" > Urgent, today</label>
+                <label><input type="radio" name="urgency" value="This week" checked> This week</label>
+                <label><input type="radio" name="urgency" value="Flexible / estimate"> Flexible / estimate</label>
+              </div></div>
+            <div class="f full"><label for="fMsg">Describe the problem <span class="opt">(optional)</span></label><textarea id="fMsg" name="details" placeholder="e.g. Water under the kitchen sink since this morning"></textarea></div>
+          </div>
+          <div class="form-foot">
+            <small>By sending, you agree to be contacted about this request by text, phone or email. <b>Demo: no real messages are sent.</b></small>
+            <button class="btn btn-primary" type="submit">Send request</button>
+          </div>
+        </form>
+        <div class="success" id="success" role="status" aria-live="polite">
+          <div class="tick">✓</div>
+          <h3>Request received!</h3>
+          <p>Thanks, <span id="sName"></span>. Your reference is <span class="ref" id="sRef"></span>.<br>A confirmation text is on its way and the team has been notified.</p>
+          <div class="btns">
+            <button class="btn btn-primary" type="button" data-go="auto">See the automation behind this →</button>
+            <button class="btn btn-outline" type="button" data-go="dash">Open owner dashboard</button>
+            <button class="btn btn-outline" type="button" id="another">Send another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div><b>Able Plumbing Inc.</b><br>Seabrook, Texas · <a href="tel:+12815322253">281-532-2253</a></div>
+      <div style="max-width:520px">Demo concept prepared by WrenchAndWeb for discussion with Able Plumbing Inc. It is not Able Plumbing's live website. Service list, wording and design are placeholders to be confirmed with the owner.</div>
+    </div>
+  </footer>
+  <div class="mobile-bar">
+    <a class="btn btn-call" href="tel:+12815322253"><svg class="i"><use href="#i-phone"/></svg>Call now</a>
+    <a class="btn btn-primary" href="#request">Request service</a>
+  </div>
+</main>
+
+<!-- ================= 2. OWNER DASHBOARD ================= -->
+<main id="view-dash" class="view" aria-label="Owner dashboard">
+  <div class="dash">
+    <div class="dash-top">
+      <div><h1><span id="greet">Good morning</span>, Able Plumbing 👋</h1><p>Here's your lead activity. <span class="sim">Sample data</span></p></div>
+      <button class="btn btn-primary btn-sm" type="button" data-go="site" data-scroll="request">+ Submit a test request</button>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-h">
+          <h2>Customer inquiries</h2>
+          <div class="filters" id="filters">
+            <button class="chip" aria-pressed="true" data-f="All">All</button>
+            <button class="chip" aria-pressed="false" data-f="New">New</button>
+            <button class="chip" aria-pressed="false" data-f="Contacted">Contacted</button>
+            <button class="chip" aria-pressed="false" data-f="Estimate Sent">Estimate sent</button>
+            <button class="chip" aria-pressed="false" data-f="Won">Won</button>
+          </div>
+        </div>
+        <div class="pipeline" id="pipeline"></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Customer</th><th>Service</th><th class="hide-m">Received</th><th>Status</th><th class="hide-m">Next follow-up</th></tr></thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="card">
+          <div class="card-h"><h2>Follow-ups due</h2><span class="sim">Auto-scheduled</span></div>
+          <ul class="side-list" id="fuList"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Recent activity</h2></div>
+          <ul class="side-list" id="actList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 3. AUTOMATION ================= -->
+<main id="view-auto" class="view" aria-label="Automation demonstration">
+  <div class="auto">
+    <div class="auto-hero">
+      <div>
+        <h1>What happens the moment a customer asks for help</h1>
+        <p>One website request triggers five automatic steps, so every lead is captured, confirmed, assigned and followed up without anyone lifting a finger.</p>
+      </div>
+      <button class="btn btn-call" type="button" id="runDemo">▶ Run live demo request</button>
+    </div>
+    <div class="banner">⚠️ <b>Simulation.</b> Texts and emails below are previews of what the system would send. Nothing is actually sent to any phone or inbox in this demo.</div>
+
+    <div class="flow" id="flow">
+      <div class="step" data-s="1"><div class="num">1</div><b>Request received</b><span>Website form submitted</span><span class="t" data-t></span></div>
+      <div class="step" data-s="2"><div class="num">2</div><b>Lead added to CRM</b><span>Status set to New</span><span class="t" data-t></span></div>
+      <div class="step" data-s="3"><div class="num">3</div><b>Customer confirmed</b><span>Text + email</span><span class="t" data-t></span></div>
+      <div class="step" data-s="4"><div class="num">4</div><b>Owner notified</b><span>Instant text alert</span><span class="t" data-t></span></div>
+      <div class="step" data-s="5"><div class="num">5</div><b>Follow-ups scheduled</b><span>Reminders + nudges</span><span class="t" data-t></span></div>
+    </div>
+
+    <div class="auto-grid">
+      <div class="panel">
+        <h2>📱 Customer confirmation <span class="sim">Simulated</span></h2>
+        <p>Sent to the customer within seconds.</p>
+        <div id="custOut"><div class="empty">Submit a request (or press <b>Run live demo request</b>) to see the customer's confirmation.</div></div>
+      </div>
+      <div class="panel">
+        <h2>🔔 Owner notification <span class="sim">Simulated</span></h2>
+        <p>Sent to the owner's phone instantly.</p>
+        <div id="ownOut"><div class="empty">The owner's alert will appear here.</div></div>
+      </div>
+      <div class="panel">
+        <h2>🗓️ Scheduled follow-ups <span class="sim">Simulated</span></h2>
+        <p>Queued automatically and cancelled when the lead moves forward.</p>
+        <div id="fuOut"><div class="empty">The follow-up schedule will appear here.</div></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:22px"><button class="btn btn-outline" type="button" data-go="dash">See this lead in the owner dashboard →</button></p>
+  </div>
+</main>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Lead details" aria-hidden="true">
+  <div class="drawer-h"><div><h2 id="dName"></h2><div class="sub" id="dSub" style="color:var(--ink-2);font-size:14px"></div></div><button class="x" id="dClose" aria-label="Close">×</button></div>
+  <div class="drawer-b" id="dBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="able-demo-v1", STAGES=["New","Contacted","Estimate Sent","Won"];
+var MIN=60e3, HR=36e5, DAY=864e5;
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- Sample data (fictional people; 555-01xx numbers are reserved for fiction) ---------- */
+function seed(){
+  var n=Date.now();
+  function L(id,name,phone,email,city,zip,svc,urg,details,status,ago,value,fu,hist){
+    return {id:id,name:name,phone:phone,email:email,city:city,zip:zip,service:svc,urgency:urg,details:details,status:status,created:n-ago,value:value,
+      followups:fu.map(function(f){return {at:n+f[0],text:f[1],done:!!f[2]}}),
+      history:hist.map(function(h){return {at:n-h[0],text:h[1],auto:!!h[2]}}),notes:[]};
+  }
+  return {seq:1048,leads:[
+    L("AP-1047","Maria Delgado","(281) 555-0134","maria.d@example.com","Seabrook","77586","Water heater","Urgent — today","No hot water since last night, 40-gal gas tank.","New",38*MIN,0,
+      [[-8*MIN,"Call Maria back — no contact yet"]],[[38*MIN,"Request received from website",1],[38*MIN,"Confirmation text + email sent",1],[38*MIN,"Owner alerted by text",1]]),
+    L("AP-1046","James Whitaker","(281) 555-0187","jwhitaker@example.com","League City","77573","Drain cleaning","This week","Kitchen sink draining very slowly.","Contacted",5*HR,0,
+      [[2*HR,"Confirm Thursday 9am visit with James"]],[[5*HR,"Request received from website",1],[5*HR,"Confirmation text + email sent",1],[4*HR,"Called — visit booked Thu 9am"]]),
+    L("AP-1045","Tran Nguyen","(281) 555-0112","tran.n@example.com","Kemah","77565","Leak repair","Urgent — today","Ceiling stain under upstairs bathroom.","Estimate Sent",1*DAY+3*HR,1850,
+      [[-1*HR,"Estimate follow-up text (day 1)"],[2*DAY,"Estimate follow-up call (day 3)"]],[[DAY+3*HR,"Request received from website",1],[DAY+2*HR,"Called — inspection done"],[DAY,"Estimate $1,850 sent"]]),
+    L("AP-1044","Linda Okafor","(281) 555-0156","linda.o@example.com","Webster","77598","Toilet / fixture repair","Flexible / estimate","Replace two bathroom faucets.","Won",3*DAY,640,
+      [[1*DAY,"Request a Google review (sent after job)"]],[[3*DAY,"Request received from website",1],[3*DAY-2*HR,"Called — estimate given"],[2*DAY,"Job won — $640"]]),
+    L("AP-1043","Robert Chen","(281) 555-0178","rchen@example.com","Clear Lake","77058","Sewer line","This week","Gurgling toilets and backup in tub.","Estimate Sent",4*DAY,4200,
+      [[3*HR,"Estimate follow-up call (day 5)"]],[[4*DAY,"Request received from website",1],[3*DAY,"Camera inspection done"],[3*DAY-HR,"Estimate $4,200 sent"],[2*DAY,"Automatic follow-up text sent",1]]),
+    L("AP-1042","Sarah Mitchell","(281) 555-0121","sarah.m@example.com","La Porte","77571","Commercial plumbing","Flexible / estimate","Restaurant grease trap and two hand sinks.","Contacted",6*DAY,0,
+      [[1*DAY,"Send commercial estimate to Sarah"]],[[6*DAY,"Request received from website",1],[5*DAY,"Site visit scheduled"]]),
+    L("AP-1041","David Ramirez","(281) 555-0165","d.ramirez@example.com","Seabrook","77586","Water heater","Urgent — today","Tank leaking from bottom.","Won",8*DAY,2350,
+      [],[[8*DAY,"Request received from website",1],[8*DAY-HR,"Called within 10 minutes"],[7*DAY,"Job won — $2,350"],[5*DAY,"Review request sent",1]])
+  ],activity:[]};
+}
+var db;
+function load(){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}if(!db||!db.leads){db=seed();save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+
+/* ---------- Helpers ---------- */
+function ago(t){var d=Date.now()-t;if(d<0)return inn(t);if(d<MIN)return "just now";if(d<HR)return Math.round(d/MIN)+" min ago";if(d<DAY)return Math.round(d/HR)+" hr ago";var x=Math.round(d/DAY);return x+" day"+(x>1?"s":"")+" ago"}
+function inn(t){var d=t-Date.now();if(d<=0)return "due now";if(d<HR)return "in "+Math.round(d/MIN)+" min";if(d<DAY)return "in "+Math.round(d/HR)+" hr";var x=Math.round(d/DAY);return "in "+x+" day"+(x>1?"s":"")}
+function money(v){return "$"+Number(v||0).toLocaleString("en-US")}
+function first(n){return String(n).trim().split(/\s+/)[0]}
+function stCls(s){return "st st-"+s.split(" ")[0]}
+function nextFu(l){var o=l.followups.filter(function(f){return !f.done}).sort(function(a,b){return a.at-b.at});return o[0]}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},3200)}
+
+/* ---------- Views ---------- */
+function show(v,scroll){
+  $$(".view").forEach(function(e){e.classList.toggle("on",e.id==="view-"+v)});
+  $$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.view===v?"true":"false")});
+  if(v==="dash")renderDash();
+  if(v==="auto")renderAuto(false);
+  if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+  if(scroll){var el=document.getElementById(scroll);if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"})},30)}else window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-view],[data-go]");if(!t)return;
+  show(t.dataset.view||t.dataset.go,t.dataset.scroll);
+});
+
+/* ---------- Website form ---------- */
+var form=$("#reqForm");
+$$("[data-svc]").forEach(function(b){b.addEventListener("click",function(){$("#fSvc").value=b.dataset.svc;document.getElementById("request").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("#fName").focus({preventScroll:true})},500)})});
+var SAMPLES=[["Kevin Patel","(281) 555-0143","kevin.patel@example.com","77586","Leak repair","Urgent — today","Water dripping under the kitchen sink and pooling on the floor."],
+             ["Angela Brooks","(281) 555-0109","angela.b@example.com","77565","Water heater","This week","Water heater is 12 years old and making popping noises."],
+             ["Marcus Lee","(281) 555-0191","marcus.lee@example.com","77573","Drain cleaning","This week","Shower drain backing up in the master bath."]];
+var sampleI=0;
+function fillSample(){var s=SAMPLES[sampleI++%SAMPLES.length];$("#fName").value=s[0];$("#fPhone").value=s[1];$("#fEmail").value=s[2];$("#fZip").value=s[3];$("#fSvc").value=s[4];
+  $$('input[name=urgency]').forEach(function(r){r.checked=r.value===s[5]});$("#fMsg").value=s[6];$$(".f.bad").forEach(function(f){f.classList.remove("bad")})}
+$("#prefill").addEventListener("click",fillSample);
+function validate(){
+  var ok=true;function chk(id,good){var f=$(id).closest(".f");f.classList.toggle("bad",!good);if(!good&&ok){$(id).focus();ok=false}}
+  chk("#fName",$("#fName").value.trim().length>1);
+  chk("#fPhone",$("#fPhone").value.replace(/\D/g,"").length>=10);
+  var em=$("#fEmail").value.trim();chk("#fEmail",!em||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em));
+  chk("#fZip",/^\d{5}$/.test($("#fZip").value.trim()));
+  chk("#fSvc",!!$("#fSvc").value);
+  return ok;
+}
+var ZIPCITY={"77586":"Seabrook","77565":"Kemah","77573":"League City","77598":"Webster","77058":"Clear Lake","77571":"La Porte","77062":"Clear Lake","77059":"Clear Lake"};
+function createLead(d){
+  var n=Date.now(), id="AP-"+(++db.seq);
+  var urgent=/Urgent/.test(d.urgency);
+  var lead={id:id,name:d.name,phone:d.phone,email:d.email,city:ZIPCITY[d.zip]||"ZIP "+d.zip,zip:d.zip,service:d.service,urgency:d.urgency,details:d.details,status:"New",created:n,value:0,fresh:true,
+    followups:[
+      {at:n+(urgent?10:15)*MIN,text:"Owner reminder: call "+first(d.name)+" if not contacted yet",done:false},
+      {at:n+1*DAY,text:"Check-in text to "+first(d.name)+" if no visit booked",done:false},
+      {at:n+3*DAY,text:"Estimate follow-up (if estimate sent)",done:false},
+      {at:n+7*DAY,text:"Final follow-up / review request after job",done:false}],
+    history:[{at:n,text:"Request received from website",auto:true},{at:n,text:"Confirmation text + email sent (simulated)",auto:true},{at:n,text:"Owner alerted by text (simulated)",auto:true},{at:n,text:"4 follow-ups scheduled",auto:true}],notes:[]};
+  db.leads.unshift(lead);db.lastId=id;save();return lead;
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();if(!validate())return;
+  var d={name:$("#fName").value.trim(),phone:$("#fPhone").value.trim(),email:$("#fEmail").value.trim(),zip:$("#fZip").value.trim(),service:$("#fSvc").value,
+    urgency:($('input[name=urgency]:checked')||{}).value||"This week",details:$("#fMsg").value.trim()};
+  var lead=createLead(d);
+  $("#sName").textContent=first(d.name);$("#sRef").textContent=lead.id;
+  form.style.display="none";$("#success").style.display="block";
+  updateBadge();pendingRun=true;
+  toast("✓ New lead "+lead.id+" sent to the owner dashboard");
+});
+$("#another").addEventListener("click",function(){form.reset();form.style.display="";$("#success").style.display="none";$("#fName").focus()});
+
+/* ---------- Dashboard ---------- */
+var filter="All";
+$("#filters").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;$$(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});renderTable()});
+function updateBadge(){$("#newCount").textContent=db.leads.filter(function(l){return l.status==="New"}).length}
+function renderDash(){
+  var hr=new Date().getHours();$("#greet").textContent=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  var L=db.leads, n=Date.now();
+  var wk=L.filter(function(l){return n-l.created<7*DAY}).length;
+  var open=L.filter(function(l){return l.status==="Estimate Sent"}).reduce(function(a,l){return a+(+l.value||0)},0);
+  var won=L.filter(function(l){return l.status==="Won"}), wonV=won.reduce(function(a,l){return a+(+l.value||0)},0);
+  var due=0;L.forEach(function(l){l.followups.forEach(function(f){if(!f.done&&f.at-n<DAY)due++})});
+  $("#kpis").innerHTML=
+    '<div class="kpi"><small>Leads this week</small><b>'+wk+'</b><span>from website requests</span></div>'+
+    '<div class="kpi"><small>Open estimates</small><b>'+money(open)+'</b><span>waiting on customer</span></div>'+
+    '<div class="kpi"><small>Won work</small><b>'+money(wonV)+'</b><span>'+won.length+' jobs won</span></div>'+
+    '<div class="kpi"><small>Follow-ups due</small><b>'+due+'</b><span>next 24 hours</span></div>';
+  var cols={"New":"var(--blue)","Contacted":"var(--amber)","Estimate Sent":"var(--purple)","Won":"var(--green)"};
+  $("#pipeline").innerHTML=STAGES.map(function(s){var c=L.filter(function(l){return l.status===s}).length;return '<div><small>'+s+'</small><b>'+c+'</b><div class="bar" style="background:'+cols[s]+';width:'+Math.max(8,c/L.length*100)+'%"></div></div>'}).join("");
+  renderTable();renderSide();updateBadge();
+}
+function renderTable(){
+  var rows=db.leads.filter(function(l){return filter==="All"||l.status===filter});
+  $("#leadRows").innerHTML=rows.length?rows.map(function(l){var f=nextFu(l);
+    return '<tr class="lead-row'+(l.fresh?' fresh':'')+'" tabindex="0" data-id="'+l.id+'"><td><div class="nm">'+esc(l.name)+(/Urgent/.test(l.urgency)?'<span class="tag-urg">URGENT</span>':'')+'</div><div class="sub">'+esc(l.phone)+' · '+esc(l.city)+'</div></td>'+
+      '<td>'+esc(l.service)+'<div class="sub">'+(l.value?money(l.value):esc(l.urgency))+'</div></td><td class="hide-m">'+ago(l.created)+'</td>'+
+      '<td><span class="'+stCls(l.status)+'">'+l.status+'</span></td><td class="hide-m">'+(f?'<span class="sub">'+esc(f.text)+'</span><br><b style="font-size:13px">'+inn(f.at)+'</b>':'<span class="sub">—</span>')+'</td></tr>'}).join("")
+    :'<tr><td colspan="5" class="sub" style="text-align:center;padding:24px">No leads with this status.</td></tr>';
+  db.leads.forEach(function(l){delete l.fresh});save();
+}
+function renderSide(){
+  var items=[];db.leads.forEach(function(l){l.followups.forEach(function(f,i){if(!f.done)items.push({l:l,f:f,i:i})})});
+  items.sort(function(a,b){return a.f.at-b.f.at});
+  $("#fuList").innerHTML=items.slice(0,6).map(function(x){var od=x.f.at<Date.now();
+    return '<li><input type="checkbox" class="chk" aria-label="Mark done" data-fu="'+x.l.id+'|'+x.i+'"><div><div>'+esc(x.f.text)+'</div><div class="when" style="'+(od?'color:var(--red);font-weight:700':'')+'">'+esc(x.l.name)+' · '+(od?'overdue':inn(x.f.at))+'</div></div></li>'}).join("")||'<li class="sub">All caught up 🎉</li>';
+  var acts=[];db.leads.forEach(function(l){l.history.forEach(function(h){acts.push({l:l,h:h})})});
+  acts.sort(function(a,b){return b.h.at-a.h.at});
+  $("#actList").innerHTML=acts.slice(0,7).map(function(x){return '<li><span class="dot" style="background:'+(x.h.auto?'var(--orange)':'var(--blue)')+'"></span><div><div><b>'+esc(x.l.name)+'</b> · '+esc(x.h.text)+'</div><div class="when">'+ago(x.h.at)+(x.h.auto?' · automated':'')+'</div></div></li>'}).join("");
+}
+$("#fuList").addEventListener("change",function(e){var c=e.target.closest("[data-fu]");if(!c)return;var p=c.dataset.fu.split("|"),l=byId(p[0]);l.followups[+p[1]].done=true;l.history.push({at:Date.now(),text:"Follow-up done: "+l.followups[+p[1]].text});save();toast("Follow-up marked done");renderDash()});
+function byId(id){return db.leads.filter(function(l){return l.id===id})[0]}
+$("#leadRows").addEventListener("click",function(e){var r=e.target.closest("tr[data-id]");if(r)openLead(r.dataset.id)});
+$("#leadRows").addEventListener("keydown",function(e){if(e.key==="Enter"){var r=e.target.closest("tr[data-id]");if(r)openLead(r.dataset.id)}});
+
+/* ---------- Lead drawer ---------- */
+var cur=null,lastFocus=null;
+function openLead(id){cur=byId(id);if(!cur)return;lastFocus=document.activeElement;renderLead();$("#drawer").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");$("#drawerBg").style.display="block";$("#dClose").focus()}
+function closeLead(){$("#drawer").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true");$("#drawerBg").style.display="none";cur=null;renderDash();if(lastFocus)lastFocus.focus()}
+$("#dClose").addEventListener("click",closeLead);$("#drawerBg").addEventListener("click",closeLead);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur)closeLead()});
+function renderLead(){
+  var l=cur;$("#dName").textContent=l.name;$("#dSub").innerHTML=esc(l.id)+' · received '+ago(l.created)+' · <span class="'+stCls(l.status)+'">'+l.status+'</span>';
+  var fu=l.followups.slice().map(function(f,i){return {f:f,i:i}}).sort(function(a,b){return a.f.at-b.f.at});
+  $("#dBody").innerHTML=
+    '<div class="contact-actions"><a class="btn btn-call btn-sm" href="tel:'+esc(l.phone.replace(/[^\d+]/g,""))+'" onclick="return false" title="Demo: fictional number"><svg class="i"><use href="#i-phone"/></svg>Call</a>'+
+    '<button class="btn btn-outline btn-sm" type="button" data-act="text">Text customer</button><button class="btn btn-outline btn-sm" type="button" data-act="est">Send estimate</button></div>'+
+    '<p class="sub" style="font-size:12px;color:var(--ink-2);margin:0 0 12px">Demo: buttons log the action only; no call, text or email is placed.</p>'+
+    '<div class="h3">Lead status</div><div class="stages">'+STAGES.map(function(s){return '<button type="button" data-stage="'+s+'" aria-pressed="'+(l.status===s)+'">'+s+'</button>'}).join("")+'</div>'+
+    '<div class="h3">Contact &amp; request</div><dl class="dl"><dt>Phone</dt><dd>'+esc(l.phone)+'</dd><dt>Email</dt><dd>'+(esc(l.email)||'—')+'</dd><dt>Location</dt><dd>'+esc(l.city)+' '+esc(l.zip)+'</dd>'+
+    '<dt>Service</dt><dd>'+esc(l.service)+'</dd><dt>Urgency</dt><dd>'+esc(l.urgency)+'</dd><dt>Details</dt><dd style="font-weight:400">'+(esc(l.details)||'—')+'</dd>'+
+    '<dt>Job value</dt><dd><input id="dVal" type="number" min="0" step="50" value="'+(l.value||"")+'" placeholder="$" style="width:120px;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 8px"></dd></dl>'+
+    '<div class="h3">Follow-ups <span class="sim">Auto-scheduled</span></div><ul class="side-list" style="padding:0;margin:0 -18px">'+
+      (fu.length?fu.map(function(x){return '<li><input type="checkbox" class="chk" data-dfu="'+x.i+'" '+(x.f.done?'checked':'')+' aria-label="Done"><div class="'+(x.f.done?'fu-done':'')+'"><div>'+esc(x.f.text)+'</div><div class="when">'+(x.f.done?'done':(x.f.at<Date.now()?'overdue':inn(x.f.at)))+'</div></div></li>'}).join(""):'<li class="sub">No follow-ups</li>')+'</ul>'+
+    '<div class="note-in"><input id="fuNew" placeholder="Add a follow-up, e.g. Call Friday"><button class="btn btn-primary btn-sm" type="button" id="fuAdd">Add</button></div>'+
+    '<div class="h3">Timeline</div><ul class="tl">'+l.history.slice().sort(function(a,b){return b.at-a.at}).map(function(h){return '<li class="'+(h.auto?'auto':'')+'">'+esc(h.text)+'<span class="when">'+ago(h.at)+(h.auto?' · automated':'')+'</span></li>'}).join("")+'</ul>'+
+    '<div class="note-in"><input id="noteNew" placeholder="Add a note…"><button class="btn btn-outline btn-sm" type="button" id="noteAdd">Save note</button></div>';
+}
+$("#dBody").addEventListener("click",function(e){
+  var l=cur;if(!l)return;var b;
+  if((b=e.target.closest("[data-stage]"))){var s=b.dataset.stage;if(s===l.status)return;l.status=s;l.history.push({at:Date.now(),text:"Status changed to "+s});
+    if(s!=="New"){l.followups.forEach(function(f){if(!f.done&&/Owner reminder/.test(f.text)){f.done=true}})}
+    if(s==="Estimate Sent"){l.followups.push({at:Date.now()+2*DAY,text:"Automatic estimate reminder text to "+first(l.name),done:false});l.history.push({at:Date.now(),text:"Estimate reminder scheduled for 2 days (simulated)",auto:true})}
+    if(s==="Won"){l.followups.forEach(function(f){if(!f.done)f.done=true});l.followups.push({at:Date.now()+DAY,text:"Review request text to "+first(l.name)+" (after job)",done:false});l.history.push({at:Date.now(),text:"Open follow-ups closed; review request scheduled (simulated)",auto:true})}
+    save();renderLead();toast("Status → "+s+(s==="Won"?" 🎉":""));return}
+  if((b=e.target.closest("[data-act]"))){var t=b.dataset.act==="text"?"Text sent to customer (simulated)":"Estimate sent to customer (simulated)";l.history.push({at:Date.now(),text:t});
+    if(b.dataset.act==="est"&&l.status!=="Won"&&l.status!=="Estimate Sent"){l.status="Estimate Sent";l.followups.push({at:Date.now()+2*DAY,text:"Automatic estimate reminder text to "+first(l.name),done:false})}
+    if(l.status==="New"&&b.dataset.act==="text"){l.status="Contacted";l.followups.forEach(function(f){if(!f.done&&/Owner reminder/.test(f.text))f.done=true})}
+    save();renderLead();toast(t);return}
+  if(e.target.id==="fuAdd"){var v=$("#fuNew").value.trim();if(!v)return;l.followups.push({at:Date.now()+DAY,text:v,done:false});save();renderLead();toast("Follow-up added for tomorrow");return}
+  if(e.target.id==="noteAdd"){var nv=$("#noteNew").value.trim();if(!nv)return;l.history.push({at:Date.now(),text:"Note: "+nv});save();renderLead();return}
+});
+$("#dBody").addEventListener("change",function(e){
+  var l=cur;if(!l)return;
+  if(e.target.dataset.dfu!=null){var f=l.followups[+e.target.dataset.dfu];f.done=e.target.checked;save();renderLead()}
+  if(e.target.id==="dVal"){l.value=Math.max(0,+e.target.value||0);save()}
+});
+$("#dBody").addEventListener("keydown",function(e){if(e.key==="Enter"){if(e.target.id==="fuNew")$("#fuAdd").click();if(e.target.id==="noteNew")$("#noteAdd").click()}});
+
+/* ---------- Automation ---------- */
+var pendingRun=false,timers=[];
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function hhmm(t){return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+function dayLbl(t){var d=new Date(t);return d.toLocaleDateString("en-US",{weekday:"short"})+" "+hhmm(t)}
+function renderAuto(animate){
+  var l=byId(db.lastId);
+  if(pendingRun&&l){pendingRun=false;animate=true}
+  clearT();
+  var steps=$$("#flow .step");
+  if(!l){steps.forEach(function(s){s.className="step";$("[data-t]",s).textContent=""});return}
+  var outs=[function(){},function(){},
+    function(){$("#custOut").innerHTML='<div class="phone"><div class="phone-scr"><div class="phone-top">Text from Able Plumbing</div>'+
+      '<div class="bubble">Hi '+esc(first(l.name))+', this is Able Plumbing Inc. in Seabrook. We got your request for <b>'+esc(l.service.toLowerCase())+'</b> (ref '+esc(l.id)+'). Our team will call you shortly to confirm a time. Urgent? Call 281-532-2253.<small>'+hhmm(l.created)+' · simulated</small></div></div></div>'+
+      '<div class="email"><div class="email-h"><b>We received your request — '+esc(l.id)+'</b><div>To: '+(esc(l.email)||'(no email given)')+' · simulated</div></div><div class="email-b">Thanks for contacting Able Plumbing Inc. Here\'s what you sent us:<br><b>Service:</b> '+esc(l.service)+'<br><b>Urgency:</b> '+esc(l.urgency)+'<br><b>ZIP:</b> '+esc(l.zip)+'<br><br>We\'ll be in touch soon. — The Able Plumbing team</div></div>'},
+    function(){$("#ownOut").innerHTML='<div class="phone"><div class="phone-scr"><div class="phone-top">Growth System alert → owner\'s phone</div>'+
+      '<div class="bubble blue">🔔 NEW LEAD '+esc(l.id)+(/Urgent/.test(l.urgency)?' · URGENT':'')+'<br>'+esc(l.name)+' · '+esc(l.phone)+'<br>'+esc(l.service)+' · '+esc(l.city)+'<br>"'+esc((l.details||"No details").slice(0,90))+'"<br>Tap to call or open dashboard.<small>'+hhmm(l.created)+' · simulated</small></div>'+
+      '<div class="bubble">⏰ Reminder: '+esc(first(l.name))+' hasn\'t been contacted yet. Call now?<small>Queued for '+hhmm(l.followups[0].at)+' · only sends if lead is still New</small></div></div></div>'},
+    function(){$("#fuOut").innerHTML='<ul class="sched">'+l.followups.map(function(f){return '<li><span class="when">'+(f.at-l.created<DAY?"+"+Math.round((f.at-l.created)/MIN)+" min":"+"+Math.round((f.at-l.created)/DAY)+" day"+(f.at-l.created>=2*DAY?"s":""))+'</span><div>'+esc(f.text)+'<div class="sub">'+(f.done?'✔ done / cancelled':dayLbl(f.at))+'</div></div></li>'}).join("")+'</ul>'+
+      '<p class="sub" style="font-size:13px;margin:10px 0 0">Reminders stop automatically when the lead is marked Contacted, Estimate Sent or Won.</p>'}];
+  var labels=["0.0s","0.4s","1.2s","1.3s","1.5s"];
+  steps.forEach(function(s,i){
+    if(!animate){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]();return}
+    s.className="step";$("[data-t]",s).textContent="";
+    if(i===2){$("#custOut").innerHTML='<div class="empty">Sending…</div>';}
+    if(i===3){$("#ownOut").innerHTML='<div class="empty">Waiting…</div>';}
+    if(i===4){$("#fuOut").innerHTML='<div class="empty">Waiting…</div>';}
+    timers.push(setTimeout(function(){s.className="step run"},i*900+200));
+    timers.push(setTimeout(function(){s.className="step done";$("[data-t]",s).textContent=labels[i];outs[i]()},i*900+800));
+  });
+}
+$("#runDemo").addEventListener("click",function(){
+  var s=SAMPLES[sampleI++%SAMPLES.length];
+  createLead({name:s[0],phone:s[1],email:s[2],zip:s[3],service:s[4],urgency:s[5],details:s[6]});
+  updateBadge();renderAuto(true);toast("Demo request submitted as "+s[0]+" (fictional)");
+});
+
+$("#resetDemo").addEventListener("click",function(){if(!confirm("Reset the demo to its starting sample data?"))return;db=seed();save();form.reset();form.style.display="";$("#success").style.display="none";
+  $("#custOut").innerHTML='<div class="empty">Submit a request (or press <b>Run live demo request</b>) to see the customer\'s confirmation.</div>';$("#ownOut").innerHTML='<div class="empty">The owner\'s alert will appear here.</div>';$("#fuOut").innerHTML='<div class="empty">The follow-up schedule will appear here.</div>';
+  updateBadge();show("site");toast("Demo reset")});
+
+/* ---------- Start ---------- */
+load();updateBadge();
+var h=(location.hash||"").slice(1);if(h==="dash"||h==="auto")show(h);
+})();
+</script>
+</body>
+</html>
